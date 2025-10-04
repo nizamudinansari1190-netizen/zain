@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Metro Route Finder</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f7f7f7; }
+    header { background:#283593; color:white; padding:15px; font-size:20px; }
+    .input-box { display:flex; align-items:center; margin:10px; background:#fff; padding:10px; border-radius:5px; }
+    .input-box input { border:none; flex:1; font-size:16px; }
+    .input-box button { background:none; border:none; font-size:18px; cursor:pointer; }
+    .route-summary { background:#fff3cd; color:#333; margin:10px; padding:10px; border-radius:5px; font-size:14px; }
+    .info-cards { display:flex; gap:10px; margin:10px; }
+    .card { flex:1; background:#fff; padding:10px; border-radius:5px; text-align:center; font-size:14px; }
+    .stations { margin:10px; background:#fff; border-radius:5px; padding:10px; }
+    .station { display:flex; align-items:center; border-bottom:1px solid #eee; padding:10px 0; }
+    .station:last-child { border:none; }
+    .station-number { width:30px; height:30px; border-radius:5px; background:#1565c0; color:white; display:flex; justify-content:center; align-items:center; margin-right:10px; font-weight:bold; }
+    .station-info { flex:1; }
+    .station-time { color:#666; font-size:12px; }
+    .btn { display:block; margin:20px auto; padding:10px 20px; background:#1565c0; color:white; border:none; border-radius:5px; font-size:16px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<header>Metro Route</header>
+
+<div class="input-box">
+  <input type="text" id="start" value="Janak Puri West">
+  <button>🔍</button>
+</div>
+<div class="input-box">
+  <input type="text" id="end" value="Sarojini Nagar">
+  <button>🔍</button>
+</div>
+
+<button class="btn" onclick="showRoute()">Show Route</button>
+
+<div id="result"></div>
+
+<script>
+function showRoute(){
+  document.getElementById("result").innerHTML = `
+    <div class="route-summary">
+      Time shown is estimated travel time only. Please keep extra time to travel.
+    </div>
+    <div class="info-cards">
+      <div class="card">₹ 40<br>Rupees</div>
+      <div class="card">41<br>Minutes</div>
+      <div class="card">13<br>Stations</div>
+      <div class="card">1<br>Line change</div>
+    </div>
+    <div class="stations">
+      <div class="station">
+        <div class="station-number">1</div>
+        <div class="station-info">
+          <b>Janak Puri West</b><br><span class="station-time">~0 min</span>
+        </div>
+      </div>
+      <div class="station">
+        <div class="station-number">2</div>
+        <div class="station-info">
+          <b>Janak Puri East</b><br><span class="station-time">~1 min</span>
+        </div>
+      </div>
+      <div class="station">
+        <div class="station-number">3</div>
+        <div class="station-info">
+          <b>Tilak Nagar</b><br><span class="station-time">~3 min</span>
+        </div>
+      </div>
+      <div class="station">
+        <div class="station-number">4</div>
+        <div class="station-info">
+          <b>Subash Nagar</b><br><span class="station-time">~5 min</span>
+        </div>
+      </div>
+      <div class="station">
+        <div class="station-number">5</div>
+        <div class="station-info">
+          <b>Tagore Garden</b><br><span class="station-time">~7 min</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
